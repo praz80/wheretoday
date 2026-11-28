@@ -42,7 +42,7 @@ folder — go back to Step 1.4.
 ## Step 3 — Install the project's packages
 
 ```
-npm install --allow-scripts=esbuild,protobufjs
+npm install
 ```
 
 - This downloads the project's libraries (a few minutes is normal).
@@ -129,7 +129,7 @@ devvit upload
 | Problem | Fix |
 | --- | --- |
 | `devvit` is not recognized | Node/Devvit not installed on this PC — install Node LTS, then `npm install -g devvit` |
-| `npm install` warns about blocked install scripts / esbuild fails | Re-run the Step 3 command exactly (it includes `--allow-scripts`) |
+| `npm install` warns about blocked install scripts / esbuild fails | The project ships an `.npmrc` with `allow-scripts=esbuild,protobufjs` — make sure that file is in the folder (npm 12 refuses the `--allow-scripts` flag on project installs; the `.npmrc` is the supported route) |
 | `devvit whoami` shows nobody / upload says unauthorized | Run `devvit login` and click **Accept** in the browser |
 | Playtest refuses the subreddit | It must be a subreddit **you moderate** with **< 200 members**, name typed **without** `r/` |
 | Windows Firewall popup for Node.js | Click **Allow access** (the login/playtest callback needs it) |
