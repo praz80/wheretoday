@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>WhereToday? — the daily geography game</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <div class="masthead-top">
+          <span class="issue">Daily edition</span>
+          <span id="dateLabel" class="date">—</span>
+          <span class="issue">One place · one pin</span>
+        </div>
+        <h1>Where<em>Today?</em></h1>
+        <p class="tagline">Somewhere on Earth, one place is hiding. Read the clues, drop your pin, and see how close you land.</p>
+        <div class="masthead-meta">
+          <span id="modeLabel" class="mode-badge">—</span>
+          <span id="streakLabel" class="streak">🔥 0 day streak</span>
+        </div>
+        <p id="modeBlurb" class="blurb"></p>
+        <p id="freezeNote" class="freeze-note"></p>
+        <p id="priorNote" class="prior-note"></p>
+        <p id="serverNote" class="server-note"></p>
+      </header>
+
+      <main>
+        <section class="map-card">
+          <canvas id="mapCanvas"></canvas>
+          <p id="guessInfo" class="guess-info">Tap or click the map to drop your pin.</p>
+          <button id="lockBtn" class="lock-btn" disabled>📌 Lock in my guess</button>
+        </section>
+
+        <section class="clues card">
+          <h2>🗞️ Dispatches from the field</h2>
+          <div class="clue-box">
+            <span class="clue-tag">Clue 1 · free</span>
+            <p id="clue1Text"></p>
+          </div>
+          <div class="clue-box locked" id="clue2Box">
+            <span class="clue-tag">Clue 2 · <span id="reveal2Cost"></span></span>
+            <p id="clue2Text" class="clue-text"></p>
+            <button id="reveal2Btn" class="reveal-btn">Reveal clue 2</button>
+          </div>
+          <div class="clue-box locked" id="clue3Box">
+            <span class="clue-tag">Clue 3 · <span id="reveal3Cost"></span></span>
+            <p id="clue3Text" class="clue-text"></p>
+            <button id="reveal3Btn" class="reveal-btn">Reveal clue 3</button>
+          </div>
+        </section>
+
+        <section id="resultPanel" class="result card hidden">
+          <div class="stamp-seal">REVEALED</div>
+          <h2>It was <span id="answerName"></span></h2>
+          <p class="result-line">📏 <strong id="distText"></strong></p>
+          <p class="result-line">⭐ <strong id="pointsText"></strong></p>
+          <p id="foundText" class="found-line"></p>
+          <p id="streakAfter" class="streak-line"></p>
+          <ul id="recordNotes" class="notes"></ul>
+          <label class="share-label" for="shareText">Your result card — paste it into the Reddit comments:</label>
+          <textarea id="shareText" rows="6" readonly></textarea>
+          <button id="copyBtn" class="copy-btn">Copy result</button>
+        </section>
+
+        <section class="passport card">
+          <h2>🛂 Your passport</h2>
+          <div id="passportList"></div>
+        </section>
+
+        <section id="boardCard" class="board card hidden">
+          <h2>🏆 Today's leaderboard</h2>
+          <p id="communityLine" class="community-line"></p>
+          <ol id="boardList" class="board-list"></ol>
+        </section>
+
+        <footer class="foot">
+          <p>Testing tips: add <code>?date=2026-12-25</code> to the page URL to play another day, or <code>?place=42</code> to jump to a specific place in the bank (standalone mode).</p>
+          <p class="muted">WhereToday? — a daily game for the Reddit Game of the Day Hackathon 2026. On Reddit, your streak, passport and score live in the subreddit's Devvit Redis; standalone, they live in your browser (localStorage).</p>
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,282 @@
+/* WhereToday? — paper-map / passport aesthetic.
+ * Palette: aged paper, ink navy, stamp red, expedition green. System fonts only. */
+
+:root {
+  --paper: #f4ecd8;
+  --paper-deep: #eadfc3;
+  --ink: #22304a;
+  --ink-soft: #46536b;
+  --stamp-red: #b3392e;
+  --expedition: #1e6b4f;
+  --gold: #c8963e;
+  --card-line: #c9b98f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, #f8f2e0 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 100%, #e7d9b4 0%, transparent 50%),
+    var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+/* ---------- masthead ---------- */
+.masthead {
+  text-align: center;
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--card-line);
+  border-bottom: 1px solid var(--card-line);
+  padding: 5px 2px;
+}
+.masthead h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 9vw, 68px);
+  margin: 10px 0 2px;
+  letter-spacing: 0.01em;
+}
+.masthead h1 em {
+  font-style: italic;
+  color: var(--stamp-red);
+}
+.tagline {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 4px auto 12px;
+  max-width: 560px;
+}
+.masthead-meta {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mode-badge {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.streak {
+  border: 2px dashed var(--gold);
+  color: #8a6414;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #fbf3da;
+}
+.blurb { color: var(--ink-soft); margin: 10px 0 0; font-size: 15px; }
+.freeze-note, .prior-note { color: var(--stamp-red); font-size: 14px; margin: 6px 0 0; min-height: 0; }
+.freeze-note:empty, .prior-note:empty { display: none; }
+
+/* ---------- cards ---------- */
+.card, .map-card {
+  background: #fbf6e7;
+  border: 1.5px solid var(--card-line);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 rgba(96, 78, 48, 0.25), 0 10px 24px rgba(96, 78, 48, 0.12);
+  padding: 16px;
+  margin-bottom: 18px;
+}
+.card h2 {
+  font-family: Georgia, serif;
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+/* ---------- map ---------- */
+.map-card { padding: 10px; }
+#mapCanvas {
+  display: block;
+  width: 100%;
+  border: 1.5px solid #8fa9b5;
+  border-radius: 4px;
+  cursor: crosshair;
+  touch-action: none;
+}
+.guess-info {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 10px 4px;
+  min-height: 24px;
+}
+.lock-btn {
+  display: block;
+  margin: 0 auto 6px;
+  background: var(--stamp-red);
+  color: #fff8ea;
+  border: none;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 12px 28px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #7e271e;
+  transition: transform 0.05s ease, box-shadow 0.05s ease, opacity 0.2s;
+}
+.lock-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.lock-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #7e271e; }
+.lock-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ---------- clues ---------- */
+.clue-box {
+  border: 1px dashed var(--card-line);
+  border-left: 5px solid var(--gold);
+  background: #fffdf4;
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  position: relative;
+}
+.clue-box p { margin: 4px 0 6px; font-size: 16.5px; }
+.clue-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a6414;
+}
+.clue-box.locked .clue-text {
+  filter: blur(6px);
+  user-select: none;
+  pointer-events: none;
+}
+.clue-box:not(.locked) .reveal-btn { display: none; }
+.reveal-btn {
+  background: transparent;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 6px 16px;
+  cursor: pointer;
+}
+.reveal-btn:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- result ---------- */
+.result { position: relative; overflow: hidden; }
+.result.hidden { display: none; }
+.stamp-seal {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  transform: rotate(11deg);
+  border: 3px solid var(--stamp-red);
+  color: var(--stamp-red);
+  font-family: Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+.result h2 { color: var(--expedition); }
+.result-line { font-size: 19px; margin: 4px 0; }
+.found-line { color: var(--expedition); font-weight: 600; }
+.streak-line { color: #8a6414; font-weight: 600; }
+.notes { color: var(--ink-soft); margin: 6px 0; padding-left: 20px; }
+.notes:empty { display: none; }
+.share-label { display: block; font-weight: 600; margin: 12px 0 6px; }
+#shareText {
+  width: 100%;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 14px;
+  background: #fffdf4;
+  border: 1px solid var(--card-line);
+  border-radius: 4px;
+  padding: 10px;
+  resize: vertical;
+}
+.copy-btn {
+  margin-top: 10px;
+  background: var(--expedition);
+  color: #fff8ea;
+  border: none;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 10px 24px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #123f2e;
+}
+.copy-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #123f2e; }
+
+/* ---------- passport ---------- */
+.stamp {
+  display: inline-block;
+  border: 2.5px solid var(--expedition);
+  color: var(--expedition);
+  border-radius: 6px;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 5px 12px;
+  margin: 0 8px 8px 0;
+  transform: rotate(-2deg);
+  background: rgba(30, 107, 79, 0.05);
+}
+.stamp:nth-child(2n) { transform: rotate(1.5deg); border-color: var(--stamp-red); color: var(--stamp-red); }
+.stamp:nth-child(3n) { transform: rotate(-1deg); border-color: var(--gold); color: #8a6414; }
+.muted { color: var(--ink-soft); font-size: 14px; }
+
+/* ---------- footer ---------- */
+.foot {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  border-top: 1px solid var(--card-line);
+  padding-top: 12px;
+}
+.foot code {
+  background: var(--paper-deep);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+@media (max-width: 520px) {
+  .masthead-top { font-size: 10px; }
+  .result-line { font-size: 17px; }
+  .stamp-seal { font-size: 11px; top: 10px; }
+}
+
+/* ---- Devvit additions: sync note + leaderboard ---- */
+.server-note { margin: 6px 0 0; font-size: 13px; color: #1e6b4f; min-height: 1em; }
+.board-list { margin: 8px 0 0; padding-left: 22px; }
+.board-list li { margin: 4px 0; }
+.board-name { font-weight: bold; }
+.board-meta { color: #8a7a5c; font-size: 13px; }
+.board-list strong { float: right; }
+.community-line { margin: 4px 0 0; color: #6b5636; }
