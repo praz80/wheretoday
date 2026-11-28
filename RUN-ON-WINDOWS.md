@@ -101,7 +101,8 @@ After the playtest looks good, stop it (Ctrl + C) and run:
 devvit upload
 ```
 
-- The **first** upload registers the app name **`wheretoday`** to your
+- The app is registered as **`wheretoday-game`** (the name `wheretoday` was
+  already taken; registered 2026-11-28 via developers.reddit.com/new). The
   account. After it finishes, your app page is:
   `https://developers.reddit.com/apps/wheretoday`
   (the Devpost form will ask for this link.)

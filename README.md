@@ -132,17 +132,12 @@ devvit upload
 
 ### ⚠️ The app name registers on first upload
 
-The name in `devvit.json` (and `package.json`) is **`wheretoday`**. The
-first `devvit upload` from your account **registers that name to your Reddit
-account** — it is yours from then on, and the app page becomes
-`developers.reddit.com/apps/wheretoday`.
-
-If the upload fails because the name is already taken by someone else:
-
-1. Pick a variant, e.g. `wheretoday-game` or `wheretoday-daily`
-   (lowercase letters, numbers and hyphens only).
-2. Change `"name"` in **both** `devvit.json` and `package.json`.
-3. Run `devvit upload` again.
+The name in `devvit.json` (and `package.json`) is **`wheretoday-game`**.
+The original name `wheretoday` was already taken by someone else, so the app
+was registered as `wheretoday-game` on 2026-11-28 via
+developers.reddit.com/new (template: Bare) under the account
+u/Jazzlike-Mood6665. The app page is
+`developers.reddit.com/apps/wheretoday-game`.
 
 ## Editing the place bank
 
